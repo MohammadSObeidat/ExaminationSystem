@@ -1,0 +1,19 @@
+﻿namespace ExaminationSystem.Domain.Entities.QuestionBank
+{
+    public sealed class QuestionOption
+    {
+        public Guid QuestionId { get; set; }
+        public Question? Question { get; set; }
+        public Guid OptionId { get; set; }
+        public Option? Option { get; set; }
+        public bool IsCorrect { get; set; }
+        public int OrderIndex { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public string? CreatedBy { get; set; }
+        public DateTime UpdatedAt { get; set; }
+        public string? UpdatedBy { get; set; }
+        public DateTime? DeletedAt { get; set; }
+        public string? DeletedBy { get; set; }
+        public bool IsDeleted { get; set; }
+    }
+}
