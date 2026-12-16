@@ -1,4 +1,5 @@
-﻿using ExaminationSystem.Domain.Entities.Catalog;
+﻿using ExaminationSystem.Domain.Entities.Attempt;
+using ExaminationSystem.Domain.Entities.Catalog;
 using ExaminationSystem.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 
@@ -21,5 +22,6 @@ namespace ExaminationSystem.Domain.Entities.Identity
         public ICollection<PasswordResetToken> PasswordResetTokens { get; set; } = new List<PasswordResetToken>();
         public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
         public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
+        public ICollection<QuizAttempt> QuizAttempts { get; set; } = new List<QuizAttempt>();
     }
 }

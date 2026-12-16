@@ -1,4 +1,5 @@
 ﻿using ExaminationSystem.Domain.Common;
+using ExaminationSystem.Domain.Entities.Attempt;
 using ExaminationSystem.Domain.Entities.QuestionBank;
 using ExaminationSystem.Domain.Enums;
 
@@ -17,7 +18,8 @@ namespace ExaminationSystem.Domain.Entities.Catalog
         public DateTime? PublishedAt { get; set; }
         public Guid DiplomaId { get; set; }
         public Diploma? Diploma { get; set; }
+
         public ICollection<QuizQuestion> QuizQuestions { get; set; } = new List<QuizQuestion>();
-        //public ICollection<QuizAttempt> Attempts { get; set; } = new List<QuizAttempt>();
+        public ICollection<QuizAttempt> QuizAttempts { get; set; } = new List<QuizAttempt>();
     }
 }

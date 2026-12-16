@@ -1,4 +1,5 @@
 ﻿using ExaminationSystem.Domain.Entities;
+using ExaminationSystem.Domain.Entities.Attempt;
 using ExaminationSystem.Domain.Entities.Catalog;
 using ExaminationSystem.Domain.Entities.Identity;
 using ExaminationSystem.Domain.Entities.QuestionBank;
@@ -30,6 +31,11 @@ namespace ExaminationSystem.Persistence.Context
         public DbSet<Option> Options => Set<Option>();
 
         // Attempt 
+        public DbSet<QuizAttempt> QuizAttempts => Set<QuizAttempt>();
+        public DbSet<AttemptQuestion> AttemptQuestions => Set<AttemptQuestion>();
+        public DbSet<AttemptQuestionOption> AttemptQuestionOptions => Set<AttemptQuestionOption>();
+        public DbSet<AttemptAnswer> AttemptAnswers => Set<AttemptAnswer>();
+
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

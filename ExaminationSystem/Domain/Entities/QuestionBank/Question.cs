@@ -1,4 +1,5 @@
 ﻿using ExaminationSystem.Domain.Common;
+using ExaminationSystem.Domain.Entities.Attempt;
 
 namespace ExaminationSystem.Domain.Entities.QuestionBank
 {
@@ -9,5 +10,6 @@ namespace ExaminationSystem.Domain.Entities.QuestionBank
 
         public ICollection<QuizQuestion> QuizQuestions { get; set; } = new List<QuizQuestion>();
         public ICollection<QuestionOption> QuestionOptions { get; set; } = new List<QuestionOption>();
+        public ICollection<AttemptQuestion> AttemptQuestion { get; set; } = new List<AttemptQuestion>();
     }
 }
