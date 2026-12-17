@@ -13,13 +13,17 @@ namespace ExaminationSystem.Persistence.Configurations.Identity
             builder.HasKey(x => x.Id);
 
             builder.Property(x => x.TokenHash)
-                .HasColumnType("nvarchar(max)")
+                .HasMaxLength(256)
                 .IsRequired();
 
             builder.HasIndex(x => x.TokenHash)
                 .IsUnique();
 
-            builder.HasIndex(x => new { x.UserId, x.IsUsed, x.ExpiresAt });
+            builder.HasIndex(x => new { 
+                x.UserId, 
+                x.IsUsed, 
+                x.ExpiresAt 
+            });
 
             builder.HasOne(x => x.User)
                 .WithMany(u => u.PasswordResetTokens)

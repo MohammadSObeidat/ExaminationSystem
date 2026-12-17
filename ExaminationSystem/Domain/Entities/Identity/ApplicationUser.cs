@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace ExaminationSystem.Domain.Entities.Identity
 {
-    public sealed class ApplicationUser :IdentityUser<Guid>
+    public sealed class ApplicationUser : IdentityUser<Guid>
     {
         public string FullName { get; set; } = string.Empty;
         public AccountStatus AccountStatus { get; set; }

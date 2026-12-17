@@ -15,13 +15,24 @@ namespace ExaminationSystem.Persistence.Configurations.Attempt
                     "[OrderIndex] >= 0");
             });
 
-            builder.HasKey(aqo => new { aqo.AttemptId, aqo.QuestionId, aqo.OptionId });
+            builder.HasKey(aqo => new { 
+                aqo.AttemptId, 
+                aqo.QuestionId, 
+                aqo.OptionId 
+            });
 
-            builder.HasIndex(aqo => new { aqo.AttemptId, aqo.QuestionId, aqo.OrderIndex })
+            builder.HasIndex(aqo => new { 
+                aqo.AttemptId, 
+                aqo.QuestionId, 
+                aqo.OrderIndex 
+            })
                 .HasDatabaseName("IX_AttemptQuestionOptions_Attempt_Question_OrderIndex")
                 .IsUnique();
 
-            builder.HasIndex(x => new { x.AttemptId, x.QuestionId })
+            builder.HasIndex(aqo => new {
+                aqo.AttemptId,
+                aqo.QuestionId 
+            })
                 .IsUnique()
                 .HasFilter("[IsCorrect] = 1");
 

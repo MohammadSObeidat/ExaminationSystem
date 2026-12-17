@@ -13,7 +13,10 @@ namespace ExaminationSystem.Persistence.Configurations.Attempt
             builder.HasKey(aa => aa.Id);
 
             // إجابة نشطة واحدة فقط لكل سؤال داخل المحاولة
-            builder.HasIndex(aa => new { aa.AttemptId, aa.QuestionId })
+            builder.HasIndex(aa => new { 
+                aa.AttemptId, 
+                aa.QuestionId 
+            })
                 .HasDatabaseName("IX_AttemptAnswers_AttemptId_QuestionId_Active")
                 .IsUnique()
                 .HasFilter("[IsDeleted] = 0");

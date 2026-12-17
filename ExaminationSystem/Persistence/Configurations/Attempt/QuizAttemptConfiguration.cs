@@ -53,13 +53,27 @@ namespace ExaminationSystem.Persistence.Configurations.Attempt
                 .IsUnique()
                 .HasFilter("[Status] = 'InProgress' AND [IsDeleted] = 0");
 
-            builder.HasIndex(qa => new { qa.Status, qa.Deadline, qa.IsDeleted });
+            builder.HasIndex(qa => new { 
+                qa.Status, 
+                qa.Deadline, 
+                qa.IsDeleted 
+            });
 
-            builder.HasIndex(qa => new { qa.StudentId, qa.QuizId });
+            builder.HasIndex(qa => new { 
+                qa.StudentId, 
+                qa.QuizId 
+            });
 
-            builder.HasIndex(qa => new { qa.QuizId, qa.Status, qa.Deadline });
+            builder.HasIndex(qa => new { 
+                qa.QuizId, 
+                qa.Status, 
+                qa.Deadline 
+            });
 
-            builder.HasIndex(qa => new { qa.StudentId, qa.SubmittedAt });
+            builder.HasIndex(qa => new { 
+                qa.StudentId, 
+                qa.SubmittedAt 
+            });
 
             builder.HasOne(qa => qa.Student)
                 .WithMany(u => u.QuizAttempts)

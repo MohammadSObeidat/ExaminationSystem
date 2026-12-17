@@ -10,8 +10,8 @@ namespace ExaminationSystem.Domain.Entities.Attempt
         public bool? IsCorrect { get; set; }
         public DateTime AnsweredAt { get; set; }
 
-        public QuizAttempt? Attempt { get; set; }
-        public AttemptQuestion? AttemptQuestion { get; set; }
+        public QuizAttempt Attempt { get; set; } = null!;
+        public AttemptQuestion AttemptQuestion { get; set; } = null!;
         public AttemptQuestionOption? SelectedSnapshotOption { get; set; }
     }
 }

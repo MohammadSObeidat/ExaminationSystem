@@ -30,29 +30,9 @@ namespace ExaminationSystem.Persistence.Configurations.Catalog
 
             builder.HasKey(x => x.Id);
 
-            builder.Property(x => x.DiplomaId)
-                .HasColumnType("uniqueidentifier")
-                .IsRequired();
-
             builder.Property(x => x.Title)
                 .HasColumnType("nvarchar(200)")
                 .HasMaxLength(200)
-                .IsRequired();
-
-            builder.Property(x => x.Instructions)
-                .HasColumnType("nvarchar(max)")
-                .IsRequired(false);
-
-            builder.Property(x => x.StartDate)
-                .HasColumnType("datetime2")
-                .IsRequired();
-
-            builder.Property(x => x.EndDate)
-                .HasColumnType("datetime2")
-                .IsRequired();
-
-            builder.Property(x => x.DurationMinutes)
-                .HasColumnType("int")
                 .IsRequired();
 
             builder.Property(x => x.PassScore)
@@ -61,20 +41,12 @@ namespace ExaminationSystem.Persistence.Configurations.Catalog
                 .HasDefaultValue(60.00m)
                 .IsRequired();
 
-            builder.Property(x => x.MaxAttempts)
-                .HasColumnType("int")
-                .IsRequired(false);
-
             builder.Property(x => x.Status)
                 .HasColumnType("nvarchar(20)")
                 .HasConversion<string>()
                 .HasMaxLength(20)
                 .HasDefaultValue(QuizStatus.Draft)
                 .IsRequired();
-
-            builder.Property(x => x.PublishedAt)
-                .HasColumnType("datetime2")
-                .IsRequired(false);
 
             builder.HasIndex(x => new
             {

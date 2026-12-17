@@ -12,10 +12,6 @@ namespace ExaminationSystem.Persistence.Configurations.Catalog
 
             builder.HasKey(d => d.Id);
 
-            //builder.Property(d => d.Id)
-            //       .HasColumnType("uniqueidentifier")
-            //       .HasDefaultValueSql("NEWID()");
-
             builder.Property(d => d.Title)
                    .HasColumnType("nvarchar(200)")
                    .HasMaxLength(200)

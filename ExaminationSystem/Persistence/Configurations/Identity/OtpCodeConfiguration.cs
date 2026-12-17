@@ -26,7 +26,11 @@ namespace ExaminationSystem.Persistence.Configurations.Identity
                .IsUnique()
                .HasFilter("[IsUsed] = 0 AND [IsDeleted] = 0");
 
-            builder.HasIndex(x => new { x.Email, x.IsResend, x.CreatedAt });
+            builder.HasIndex(x => new { 
+                x.Email, 
+                x.IsResend, 
+                x.CreatedAt 
+            });
 
             builder.HasQueryFilter(x => !x.IsDeleted);
         }

@@ -13,8 +13,8 @@ namespace ExaminationSystem.Domain.Entities.Attempt
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
-        public AttemptQuestion? AttemptQuestion { get; set; }
-        public Option? Option { get; set; }
+        public AttemptQuestion AttemptQuestion { get; set; } = null!;
+        public Option Option { get; set; } = null!;
 
         public ICollection<AttemptAnswer> AttemptAnswers { get; set; } = new List<AttemptAnswer>();
     }

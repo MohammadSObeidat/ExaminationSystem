@@ -20,8 +20,8 @@ namespace ExaminationSystem.Domain.Entities.Attempt
         public string QuizTitleSnapshot { get; set; } = string.Empty;
         public decimal PassScoreSnapshot { get; set; }
 
-        public ApplicationUser? Student { get; set; }
-        public Quiz? Quiz { get; set; }
+        public ApplicationUser Student { get; set; } = null!;
+        public Quiz Quiz { get; set; } = null!;
 
         public ICollection<AttemptQuestion> AttemptQuestions { get; set; } = new List<AttemptQuestion>();
         public ICollection<AttemptAnswer> AttemptAnswers { get; set; } = new List<AttemptAnswer>();

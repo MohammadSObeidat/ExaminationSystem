@@ -15,21 +15,20 @@ namespace ExaminationSystem.Persistence.Configurations.QuestionBank
                     "[OrderIndex] >= 0");
             });
 
-            builder.HasKey(qo => new { qo.QuestionId, qo.OptionId });
+            builder.HasKey(qo => new { 
+                qo.QuestionId, 
+                qo.OptionId 
+            });
 
-            builder.Property(qo => qo.IsCorrect)
-                .HasColumnType("bit")
-                .HasDefaultValue(false)
-                .IsRequired();
+            builder.HasIndex(qo => new { 
+                qo.OptionId, 
+                qo.IsDeleted 
+            });
 
-            builder.Property(qo => qo.OrderIndex)
-                .HasColumnType("int")
-                .HasDefaultValue(0)
-                .IsRequired();
-
-            builder.HasIndex(qo => new { qo.OptionId, qo.IsDeleted });
-
-            builder.HasIndex(qo => new { qo.QuestionId, qo.OrderIndex })
+            builder.HasIndex(qo => new { 
+                qo.QuestionId, 
+                qo.OrderIndex 
+            })
                 .IsUnique()
                 .HasFilter("[IsDeleted] = 0");
 

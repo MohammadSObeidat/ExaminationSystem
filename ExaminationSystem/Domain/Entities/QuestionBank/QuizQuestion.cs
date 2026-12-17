@@ -5,9 +5,7 @@ namespace ExaminationSystem.Domain.Entities.QuestionBank
     public sealed class QuizQuestion
     {
         public Guid QuizId { get; set; }
-        public Quiz? Quiz { get; set; }
         public Guid QuestionId { get; set; }
-        public Question? Question { get; set; }
         public int OrderIndex { get; set; }
         public DateTime CreatedAt { get; set; }
         public string? CreatedBy { get; set; }
@@ -16,5 +14,8 @@ namespace ExaminationSystem.Domain.Entities.QuestionBank
         public DateTime? DeletedAt { get; set; }
         public string? DeletedBy { get; set; }
         public bool IsDeleted { get; set; }
+
+        public Quiz Quiz { get; set; } = null!;
+        public Question Question { get; set; } = null!;
     }
 }

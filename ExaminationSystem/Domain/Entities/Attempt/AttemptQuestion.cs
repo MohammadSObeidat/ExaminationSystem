@@ -12,8 +12,8 @@ namespace ExaminationSystem.Domain.Entities.Attempt
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
-        public QuizAttempt? Attempt { get; set; }
-        public Question? Question { get; set; }
+        public QuizAttempt Attempt { get; set; } = null!;
+        public Question Question { get; set; } = null!; 
 
         public ICollection<AttemptQuestionOption> AttemptQuestionOption { get; set; } = new List<AttemptQuestionOption>();
         public AttemptAnswer? AttemptAnswer { get; set; }
