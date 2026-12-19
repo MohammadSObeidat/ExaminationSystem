@@ -1,8 +1,9 @@
-﻿using ExaminationSystem.Domain.Entities.Catalog;
+﻿using ExaminationSystem.Domain.Common;
+using ExaminationSystem.Domain.Entities.Catalog;
 
 namespace ExaminationSystem.Domain.Entities.QuestionBank
 {
-    public sealed class QuizQuestion
+    public sealed class QuizQuestion : IAuditableEntity, ISoftDeletable
     {
         public Guid QuizId { get; set; }
         public Guid QuestionId { get; set; }

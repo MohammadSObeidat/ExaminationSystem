@@ -1,4 +1,5 @@
-﻿using ExaminationSystem.Domain.Entities;
+﻿using ExaminationSystem.Domain.Common;
+using ExaminationSystem.Domain.Entities;
 using ExaminationSystem.Domain.Entities.Attempt;
 using ExaminationSystem.Domain.Entities.Catalog;
 using ExaminationSystem.Domain.Entities.Identity;
@@ -6,15 +7,22 @@ using ExaminationSystem.Domain.Entities.QuestionBank;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using System;
 
 namespace ExaminationSystem.Persistence.Context
 {
     public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid> // DbContext
     {
+        public AppDbContext(DbContextOptions<AppDbContext> options)
+            : base(options)
+        {
+        }
+
+        // Auditing
         public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
         // Identity
-        public DbSet<OtpCode> OtpCodes => Set<OtpCode>(); 
+        public DbSet<OtpCode> OtpCodes => Set<OtpCode>();
         public DbSet<PasswordResetOtp> PasswordResetOtps => Set<PasswordResetOtp>();
         public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
         public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
@@ -37,17 +45,74 @@ namespace ExaminationSystem.Persistence.Context
         public DbSet<AttemptAnswer> AttemptAnswers => Set<AttemptAnswer>();
 
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("Server=localhost; Database=ExaminationSystem; Integrated Security=True; TrustServerCertificate=True");
-            base.OnConfiguring(optionsBuilder);
-        }
-
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
 
             builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        }
+
+        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            ApplySoftDeletesAndAudit();
+            return base.SaveChangesAsync(cancellationToken);
+        }
+
+        public override int SaveChanges()
+        {
+            ApplySoftDeletesAndAudit();
+            return base.SaveChanges();
+        }
+
+        private void ApplySoftDeletesAndAudit()
+        {
+            var utcNow = DateTime.UtcNow;
+
+            foreach (var entry in ChangeTracker.Entries())
+            {
+                if (entry.State == EntityState.Deleted && entry.Entity is ISoftDeletable softEntity)
+                {
+                    entry.State = EntityState.Modified;
+
+                    softEntity.IsDeleted = true;
+                    softEntity.DeletedAt ??= utcNow;
+
+                    continue;
+                }
+
+                if (entry.Entity is IAuditableEntity auditable)
+                {
+                    if (entry.State == EntityState.Added)
+                    {
+                        if (auditable.CreatedAt == default)
+                        {
+                            auditable.CreatedAt = utcNow;
+                        }
+
+                        auditable.UpdatedAt = utcNow;
+                    }
+                    else if (entry.State == EntityState.Modified)
+                    {
+                        auditable.UpdatedAt = utcNow;
+                    }
+                }
+                else if (entry.Entity is ApplicationUser user)
+                {
+                    if (entry.State == EntityState.Added)
+                    {
+                        if (user.CreatedAt == default)
+                        {
+                            user.CreatedAt = utcNow;
+                        }
+
+                        user.UpdatedAt = utcNow;
+                    }
+                    else if (entry.State == EntityState.Modified)
+                    {
+                        user.UpdatedAt = utcNow;
+                    }
+                }
+            }
         }
     }
 }

@@ -1,11 +1,12 @@
-﻿using ExaminationSystem.Domain.Entities.Attempt;
+﻿using ExaminationSystem.Domain.Common;
+using ExaminationSystem.Domain.Entities.Attempt;
 using ExaminationSystem.Domain.Entities.Catalog;
 using ExaminationSystem.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 
 namespace ExaminationSystem.Domain.Entities.Identity
 {
-    public sealed class ApplicationUser : IdentityUser<Guid>
+    public sealed class ApplicationUser : IdentityUser<Guid>, IAuditableEntity, ISoftDeletable
     {
         public string FullName { get; set; } = string.Empty;
         public AccountStatus AccountStatus { get; set; }
