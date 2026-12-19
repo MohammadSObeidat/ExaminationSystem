@@ -21,6 +21,8 @@ namespace ExaminationSystem.Persistence
 
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+
             services.AddIdentityCore<ApplicationUser>(options =>
             {
                     options.Password.RequiredLength = 6;

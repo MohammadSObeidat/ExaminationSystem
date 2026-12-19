@@ -1,5 +1,4 @@
-﻿
-using ExaminationSystem.Domain.Common;
+﻿using ExaminationSystem.Domain.Common;
 using ExaminationSystem.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
@@ -31,6 +30,11 @@ namespace ExaminationSystem.Persistence.DataAccess
         public void Add(TEntity entity)
         {
             _context.Set<TEntity>().Add(entity);
+        }
+
+        public void AddRange(IEnumerable<TEntity> entities)
+        {
+            _context.Set<TEntity>().AddRange(entities);
         }
 
         public void Update(TEntity entity)

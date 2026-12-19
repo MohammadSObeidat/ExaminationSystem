@@ -7,6 +7,7 @@ namespace ExaminationSystem.Persistence.DataAccess
         IQueryable<TEntity> GetAllAsync(bool tracking = false);
         Task<TEntity?> GetByIdAsync(object[] keyValues);
         void Add(TEntity entity);
+        void AddRange(IEnumerable<TEntity> entities);
         void Update(TEntity entity);
         //void SaveInclude(TEntity entity, params string[] includedProperties);
         void Delete(TEntity entity);
