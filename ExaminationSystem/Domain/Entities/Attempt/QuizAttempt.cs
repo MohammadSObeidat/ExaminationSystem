@@ -5,7 +5,7 @@ using ExaminationSystem.Domain.Enums;
 
 namespace ExaminationSystem.Domain.Entities.Attempt
 {
-    public sealed class QuizAttempt : AuditableEntity<Guid>
+    public sealed class QuizAttempt : BaseEntity
     {
         public Guid StudentId { get; set; }
         public Guid QuizId { get; set; }

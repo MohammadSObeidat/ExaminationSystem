@@ -2,7 +2,7 @@
 
 namespace ExaminationSystem.Domain.Entities.Identity
 {
-    public sealed class OtpCode : AuditableEntity<int>
+    public sealed class OtpCode : BaseEntity
     {
         public string Email { get; set; } = string.Empty;
         public string CodeHash { get; set; } = string.Empty;

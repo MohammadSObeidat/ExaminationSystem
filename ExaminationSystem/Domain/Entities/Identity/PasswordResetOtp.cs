@@ -2,7 +2,7 @@
 
 namespace ExaminationSystem.Domain.Entities.Identity
 {
-    public sealed class PasswordResetOtp : AuditableEntity<int>
+    public sealed class PasswordResetOtp : BaseEntity
     {
         public Guid UserId { get; set; }
         public string CodeHash { get; set; } = string.Empty;

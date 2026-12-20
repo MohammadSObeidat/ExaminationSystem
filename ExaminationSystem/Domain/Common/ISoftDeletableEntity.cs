@@ -1,6 +1,6 @@
 ﻿namespace ExaminationSystem.Domain.Common
 {
-    public interface ISoftDeletable
+    public interface ISoftDeletableEntity
     {
         DateTime? DeletedAt { get; set; }
         string? DeletedBy { get; set; }

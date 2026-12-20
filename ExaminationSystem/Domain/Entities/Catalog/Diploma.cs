@@ -2,7 +2,7 @@
 
 namespace ExaminationSystem.Domain.Entities.Catalog
 {
-    public sealed class Diploma : AuditableEntity<Guid>
+    public sealed class Diploma : BaseEntity
     {
         public string Title { get; set; } = string.Empty;
         public string? Description { get; set; }

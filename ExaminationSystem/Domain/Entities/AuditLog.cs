@@ -2,8 +2,9 @@
 
 namespace ExaminationSystem.Domain.Entities
 {
-    public sealed class AuditLog : BaseEntity<int>
+    public sealed class AuditLog 
     {
+        public Guid Id { get; set; }
         // Name of the entity that was changed (e.g., Product, Category, Order)
         public string EntityName { get; set; } = string.Empty;
 

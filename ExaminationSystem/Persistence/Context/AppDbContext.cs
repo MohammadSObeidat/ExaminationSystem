@@ -70,7 +70,7 @@ namespace ExaminationSystem.Persistence.Context
 
             foreach (var entry in ChangeTracker.Entries())
             {
-                if (entry.State == EntityState.Deleted && entry.Entity is ISoftDeletable softEntity)
+                if (entry.State == EntityState.Deleted && entry.Entity is ISoftDeletableEntity softEntity)
                 {
                     entry.State = EntityState.Modified;
 

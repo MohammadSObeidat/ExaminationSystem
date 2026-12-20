@@ -5,7 +5,7 @@ using ExaminationSystem.Domain.Enums;
 
 namespace ExaminationSystem.Domain.Entities.Catalog
 {
-    public sealed class Quiz : AuditableEntity<Guid>
+    public sealed class Quiz : BaseEntity
     {
         public Guid DiplomaId { get; set; }
         public string Title { get; set; } = string.Empty;

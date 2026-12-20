@@ -3,7 +3,7 @@ using ExaminationSystem.Domain.Entities.Identity;
 
 namespace ExaminationSystem.Domain.Entities.Catalog
 {
-    public sealed class Enrollment : AuditableEntity<int>
+    public sealed class Enrollment : BaseEntity
     {
         public Guid StudentId { get; set; }
         public Guid DiplomaId { get; set; }

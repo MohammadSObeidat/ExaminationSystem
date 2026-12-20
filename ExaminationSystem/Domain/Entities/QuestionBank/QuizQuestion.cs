@@ -3,7 +3,7 @@ using ExaminationSystem.Domain.Entities.Catalog;
 
 namespace ExaminationSystem.Domain.Entities.QuestionBank
 {
-    public sealed class QuizQuestion : IAuditableEntity, ISoftDeletable
+    public sealed class QuizQuestion : IAuditableEntity, ISoftDeletableEntity
     {
         public Guid QuizId { get; set; }
         public Guid QuestionId { get; set; }

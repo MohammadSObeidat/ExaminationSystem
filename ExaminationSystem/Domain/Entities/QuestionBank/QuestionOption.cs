@@ -2,7 +2,7 @@
 
 namespace ExaminationSystem.Domain.Entities.QuestionBank
 {
-    public sealed class QuestionOption : IAuditableEntity, ISoftDeletable
+    public sealed class QuestionOption : IAuditableEntity, ISoftDeletableEntity
     {
         public Guid QuestionId { get; set; }
         public Guid OptionId { get; set; }

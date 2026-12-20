@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace ExaminationSystem.Domain.Entities.Identity
 {
-    public sealed class ApplicationUser : IdentityUser<Guid>, IAuditableEntity, ISoftDeletable
+    public sealed class ApplicationUser : IdentityUser<Guid>, IAuditableEntity, ISoftDeletableEntity
     {
         public string FullName { get; set; } = string.Empty;
         public AccountStatus AccountStatus { get; set; }

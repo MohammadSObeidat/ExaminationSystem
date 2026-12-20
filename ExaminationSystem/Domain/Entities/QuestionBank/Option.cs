@@ -3,7 +3,7 @@ using ExaminationSystem.Domain.Entities.Attempt;
 
 namespace ExaminationSystem.Domain.Entities.QuestionBank
 {
-    public sealed class Option : AuditableEntity<Guid>
+    public sealed class Option : BaseEntity
     {
         public string Text { get; set; } = string.Empty;
 

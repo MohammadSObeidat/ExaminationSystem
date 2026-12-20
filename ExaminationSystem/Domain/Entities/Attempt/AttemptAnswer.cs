@@ -2,7 +2,7 @@
 
 namespace ExaminationSystem.Domain.Entities.Attempt
 {
-    public sealed class AttemptAnswer : AuditableEntity<int>
+    public sealed class AttemptAnswer : BaseEntity
     {
         public Guid AttemptId { get; set; }
         public Guid QuestionId { get; set; }

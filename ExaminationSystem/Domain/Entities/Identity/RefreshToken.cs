@@ -2,7 +2,7 @@
 
 namespace ExaminationSystem.Domain.Entities.Identity
 {
-    public sealed class RefreshToken : AuditableEntity<int>
+    public sealed class RefreshToken : BaseEntity
     {
         public Guid UserId { get; set; }
         public string TokenHash { get; set; } = string.Empty;
