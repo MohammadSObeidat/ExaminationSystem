@@ -11,5 +11,6 @@ namespace ExaminationSystem.Persistence.DataAccess
         void Update(TEntity entity);
         void SaveInclude(TEntity entity, params string[] includedProperties);
         void Delete(TEntity entity);
+        Task<int> SaveChangesAsync(CancellationToken ct = default);
     }
 }

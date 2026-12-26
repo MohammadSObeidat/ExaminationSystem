@@ -2,7 +2,6 @@
 using ExaminationSystem.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
-using System;
 
 namespace ExaminationSystem.Persistence.DataAccess
 {
@@ -56,6 +55,7 @@ namespace ExaminationSystem.Persistence.DataAccess
                 entry = _context.Entry(localEntity);
                 _context.Entry(localEntity).CurrentValues.SetValues(entity);
             }
+
             foreach (var property in entry.Properties)
             {
                 if (property.Metadata.IsPrimaryKey())
@@ -67,6 +67,11 @@ namespace ExaminationSystem.Persistence.DataAccess
         public void Delete(TEntity entity)
         {
             _context.Set<TEntity>().Remove(entity);
+        }
+
+        public async Task<int> SaveChangesAsync(CancellationToken ct = default)
+        {
+            return await _context.SaveChangesAsync(ct);
         }
     }
 }

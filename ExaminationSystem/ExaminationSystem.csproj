@@ -18,6 +18,37 @@
 
   <ItemGroup>
     <Folder Include="Controllers\" />
+    <Folder Include="Features\DiplomaCatalog\Dashboard\Student\Queries\GetStudentDashboard\" />
+    <Folder Include="Features\DiplomaCatalog\Diplomas\Admin\Commands\CreateDiploma\" />
+    <Folder Include="Features\DiplomaCatalog\Diplomas\Admin\Commands\DeleteDiploma\" />
+    <Folder Include="Features\DiplomaCatalog\Diplomas\Admin\Commands\UpdateDiploma\" />
+    <Folder Include="Features\DiplomaCatalog\Diplomas\Admin\Queries\GetAllDiplomas\" />
+    <Folder Include="Features\DiplomaCatalog\Diplomas\Admin\Queries\GetDiplomaById\" />
+    <Folder Include="Features\DiplomaCatalog\Diplomas\Student\Queries\BrowseDiplomas\" />
+    <Folder Include="Features\DiplomaCatalog\Diplomas\Student\Queries\GetDiplomaDetails\" />
+    <Folder Include="Features\DiplomaCatalog\Enrollments\Student\Commands\EnrollInDiploma\" />
+    <Folder Include="Features\QuizManagement\Options\Commands\CreateOption\" />
+    <Folder Include="Features\QuizManagement\Options\Commands\DeleteOption\" />
+    <Folder Include="Features\QuizManagement\Options\Commands\UpdateOption\" />
+    <Folder Include="Features\QuizManagement\Options\Queries\GetAllOptions\" />
+    <Folder Include="Features\QuizManagement\Options\Queries\GetOptionById\" />
+    <Folder Include="Features\QuizManagement\Questions\Commands\CreateQuestion\" />
+    <Folder Include="Features\QuizManagement\Questions\Commands\DeleteQuestion\" />
+    <Folder Include="Features\QuizManagement\Questions\Commands\ConfigureQuestionOptions\" />
+    <Folder Include="Features\QuizManagement\Questions\Commands\UpdateQuestion\" />
+    <Folder Include="Features\QuizManagement\Questions\Queries\GetAllQuestions\" />
+    <Folder Include="Features\QuizManagement\Questions\Queries\GetQuestionById\" />
+    <Folder Include="Features\QuizManagement\Questions\Queries\GetQuestionOptions\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Commands\CreateQuiz\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Commands\DeleteQuiz\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Commands\ConfigureQuizQuestions\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Commands\UnpublishQuiz\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Commands\PublishQuiz\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Commands\UpdateQuiz\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Queries\GetAllQuizzes\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Queries\GetQuizById\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Queries\GetQuizQuestions\" />
+    <Folder Include="Features\QuizManagement\Quizzes\Queries\CheckQuizReadiness\" />
   </ItemGroup>
 
 </Project>

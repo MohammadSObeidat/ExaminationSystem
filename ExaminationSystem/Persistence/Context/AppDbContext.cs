@@ -52,16 +52,17 @@ namespace ExaminationSystem.Persistence.Context
             builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
         }
 
-        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        public override int SaveChanges(bool acceptAllChangesOnSuccess)
         {
             ApplySoftDeletesAndAudit();
-            return base.SaveChangesAsync(cancellationToken);
+            return base.SaveChanges(acceptAllChangesOnSuccess);
         }
 
-        public override int SaveChanges()
+        public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess,
+            CancellationToken ct = default)
         {
             ApplySoftDeletesAndAudit();
-            return base.SaveChanges();
+            return base.SaveChangesAsync(acceptAllChangesOnSuccess, ct);
         }
 
         private void ApplySoftDeletesAndAudit()
@@ -70,13 +71,17 @@ namespace ExaminationSystem.Persistence.Context
 
             foreach (var entry in ChangeTracker.Entries())
             {
-                if (entry.State == EntityState.Deleted && entry.Entity is ISoftDeletableEntity softEntity)
+                if (entry.State == EntityState.Deleted && 
+                    entry.Entity is ISoftDeletableEntity softEntity)
                 {
-                    entry.State = EntityState.Modified;
-
+                    entry.State = EntityState.Unchanged;
                     softEntity.IsDeleted = true;
                     softEntity.DeletedAt ??= utcNow;
-
+                    entry.Property(nameof(ISoftDeletableEntity.IsDeleted))
+                        .IsModified = true;
+                    entry.Property(nameof(ISoftDeletableEntity.DeletedAt))
+                        .IsModified = true;
+                    
                     continue;
                 }
 

@@ -1,42 +1,57 @@
 ﻿using ExaminationSystem.Persistence.Context;
-using System.Data;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace ExaminationSystem.Persistence.DataAccess
 {
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AppDbContext _context;
+        private IDbContextTransaction? _transaction;
+        private int _depth = 0;
 
         public UnitOfWork(AppDbContext context)
         {
             _context = context;
         }
 
-        public Task<int> SaveChangesAsync(CancellationToken ct = default)
+        public async Task ExecuteInTransactionAsync(Func<CancellationToken, Task> action, 
+            CancellationToken ct = default)
         {
-            return _context.SaveChangesAsync(ct);
-        }
+            var isOuterTransaction = _depth == 0;
 
-        public async Task ExecuteInTransactionAsync(Func<CancellationToken, Task> operation, 
-            IsolationLevel isolationLevel = IsolationLevel.ReadCommitted, CancellationToken ct = default)
-        {
-            await using var transaction = await _context
-                .Database.BeginTransactionAsync(isolationLevel, ct);
+            if (isOuterTransaction)
+            {
+                _transaction = await _context.Database.BeginTransactionAsync(ct);
+            }
+
+            _depth++;
 
             try
             {
-                await operation(ct);
+                await action(ct);
 
-                await _context.SaveChangesAsync(ct);
-
-                await transaction.CommitAsync(ct);
+                if (isOuterTransaction)
+                {
+                    await _transaction.CommitAsync(ct);
+                }
             }
             catch
             {
-                _context.ChangeTracker.Clear();
-
+                if (isOuterTransaction)
+                {
+                    await _transaction.RollbackAsync();
+                }
                 throw;
+            }
+            finally
+            {
+                if (isOuterTransaction)
+                {
+                    await _transaction.DisposeAsync();
+                    _transaction = null;
+                }
+
+                _depth--;
             }
         }
     }
