@@ -23,7 +23,7 @@ namespace ExaminationSystem.Features.DiplomaCatalog.Diplomas.Admin.Commands.Crea
             //var diploma = _mapper.Map<Diploma>(request);
 
             var exist = await _diplomaRepository
-                .IsExistAsync(d => d.Title == request.Title && !d.IsDeleted, cancellationToken);
+                .IsExistAsync(d => d.Title == request.Title, cancellationToken);
 
             if (exist)
             {
