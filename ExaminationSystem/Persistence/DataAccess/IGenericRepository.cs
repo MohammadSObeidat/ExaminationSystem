@@ -1,4 +1,5 @@
 ﻿using ExaminationSystem.Domain.Common;
+using System.Linq.Expressions;
 
 namespace ExaminationSystem.Persistence.DataAccess
 {
@@ -6,6 +7,7 @@ namespace ExaminationSystem.Persistence.DataAccess
     {
         IQueryable<TEntity> GetAll(bool tracking = false);
         Task<TEntity?> GetByIdAsync(object[] keyValues);
+        Task<bool> IsExistAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default);
         void Add(TEntity entity);
         void AddRange(IEnumerable<TEntity> entities);
         void Update(TEntity entity);

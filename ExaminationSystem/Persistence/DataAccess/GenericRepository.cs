@@ -2,6 +2,7 @@
 using ExaminationSystem.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Linq.Expressions;
 
 namespace ExaminationSystem.Persistence.DataAccess
 {
@@ -24,6 +25,13 @@ namespace ExaminationSystem.Persistence.DataAccess
         {
             return await _context.Set<TEntity>()
                 .FindAsync(keyValues);
+        }
+
+        public async Task<bool> IsExistAsync(Expression<Func<TEntity, bool>> predicate, 
+            CancellationToken ct = default)
+        {
+            return await _context.Set<TEntity>()
+                .AnyAsync(predicate, ct);
         }
 
         public void Add(TEntity entity)
