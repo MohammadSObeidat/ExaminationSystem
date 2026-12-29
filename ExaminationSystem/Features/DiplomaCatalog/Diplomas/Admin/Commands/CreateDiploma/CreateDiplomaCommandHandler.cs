@@ -20,18 +20,18 @@ namespace ExaminationSystem.Features.DiplomaCatalog.Diplomas.Admin.Commands.Crea
 
         public async Task<Result<Guid>> Handle(CreateDiplomaCommand request, CancellationToken cancellationToken)
         {
-            //var diploma = _mapper.Map<Diploma>(request);
-
-            var exist = await _diplomaRepository
+            var diplomaExists = await _diplomaRepository
                 .IsExistAsync(d => d.Title == request.Title, cancellationToken);
 
-            if (exist)
+            if (diplomaExists)
             {
                 return Result<Guid>.Failure(ErrorType.Conflict, new Dictionary<string, string[]>
                 {
                     ["Title"] = new[] { "A diploma with this title already exists." }
                 });
             }
+
+            //var diploma = _mapper.Map<Diploma>(request);
 
             var diploma = new Diploma
             {

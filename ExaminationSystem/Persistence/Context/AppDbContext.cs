@@ -71,7 +71,7 @@ namespace ExaminationSystem.Persistence.Context
 
             foreach (var entry in ChangeTracker.Entries())
             {
-                if (entry.State == EntityState.Deleted && 
+                if (entry.State == EntityState.Deleted &&
                     entry.Entity is ISoftDeletableEntity softEntity)
                 {
                     entry.State = EntityState.Unchanged;
@@ -81,7 +81,14 @@ namespace ExaminationSystem.Persistence.Context
                         .IsModified = true;
                     entry.Property(nameof(ISoftDeletableEntity.DeletedAt))
                         .IsModified = true;
-                    
+
+                    if (entry.Entity is IAuditableEntity deleted)
+                    {
+                        deleted.UpdatedAt = utcNow;
+                        entry.Property(nameof(IAuditableEntity.UpdatedAt))
+                            .IsModified = true;
+                    }
+
                     continue;
                 }
 

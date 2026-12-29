@@ -51,24 +51,21 @@ namespace ExaminationSystem.Persistence.DataAccess
 
         public void SaveInclude(TEntity entity, params string[] includedProperties)
         {
-            var localEntity = _context.Set<TEntity>().Local.FirstOrDefault(e => e.Id == entity.Id);
-            EntityEntry entry;
-            if (localEntity == null)
+            var local = _context.Set<TEntity>().Local.FirstOrDefault(e => e.Id == entity.Id);
+
+            if (local is null)
             {
                 _context.Set<TEntity>().Attach(entity);
-                entry = _context.Entry(entity);
             }
-            else
-            {
-                entry = _context.Entry(localEntity);
-                _context.Entry(localEntity).CurrentValues.SetValues(entity);
-            }
+               
+            var source = _context.Entry(entity);
+            var target = _context.Entry(local ?? entity);
 
-            foreach (var property in entry.Properties)
+            foreach (var propertyName in includedProperties)
             {
-                if (property.Metadata.IsPrimaryKey())
-                    continue;
-                property.IsModified = includedProperties.Contains(property.Metadata.Name);
+                var property = target.Property(propertyName);
+                property.CurrentValue = source.Property(propertyName).CurrentValue;
+                property.IsModified = true;
             }
         }
 
