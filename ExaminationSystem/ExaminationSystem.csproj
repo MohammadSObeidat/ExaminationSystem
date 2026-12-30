@@ -23,10 +23,7 @@
 
   <ItemGroup>
     <Folder Include="Controllers\Student\" />
-    <Folder Include="DTOs\Diploma\" />
     <Folder Include="Features\DiplomaCatalog\Dashboard\Student\Queries\GetStudentDashboard\" />
-    <Folder Include="Features\DiplomaCatalog\Diplomas\Admin\Queries\GetAllDiplomas\" />
-    <Folder Include="Features\DiplomaCatalog\Diplomas\Admin\Queries\GetDiplomaById\" />
     <Folder Include="Features\DiplomaCatalog\Diplomas\Student\Queries\BrowseDiplomas\" />
     <Folder Include="Features\DiplomaCatalog\Diplomas\Student\Queries\GetDiplomaDetails\" />
     <Folder Include="Features\DiplomaCatalog\Enrollments\Student\Commands\EnrollInDiploma\" />
