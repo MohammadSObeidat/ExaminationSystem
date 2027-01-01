@@ -28,6 +28,17 @@ namespace ExaminationSystem.Features.DiplomaCatalog.Diplomas.Admin.Commands.Dele
                 });
             }
 
+            var hasActiveEnrollments = await _diplomaRepository.IsExistAsync(
+                d => d.Id == diploma.Id && d.Enrollments.Any());
+
+            if (hasActiveEnrollments)
+            {
+                return Result.Failure(ErrorType.Conflict, new Dictionary<string, string[]>
+                {
+                    ["Id"] = new[] { "Cannot delete a diploma that has active enrollments." }
+                });
+            }
+
             _diplomaRepository.Delete(diploma);
 
             await _diplomaRepository.SaveChangesAsync(cancellationToken);
